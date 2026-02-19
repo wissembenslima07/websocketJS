@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WebSocket Client</title>
+</head>
+<body>
+    <h2>Client WebSocket</h2>
+
+    <input type="text" id="messageInput" placeholder="Ecrire un message">
+    <button onclick="sendMessage()">Envoyer</button>
+
+    <ul id="messages"></ul>
+
+    <script>
+        const socket = new WebSocket("ws://localhost:3000");
+
+        socket.onopen = () => {
+            console.log("Connecté au serveur");
+        };
+
+        socket.onmessage = (event) => {
+            const li = document.createElement("li");
+            li.textContent = event.data;
+            document.getElementById("messages").appendChild(li);
+        };
+
+        function sendMessage() {
+            const input = document.getElementById("messageInput");
+            socket.send(input.value);
+            input.value = "";
+        }
+    </script>
+</body>
+</html>
